@@ -6,11 +6,16 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#F7F5EF",
   "theme_color": "#F7F5EF",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "接着练", "short_name": "训练", "url": "./#/train", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "知识卡", "short_name": "知识卡", "url": "./#/know", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "小测", "short_name": "小测", "url": "./#/quiz", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

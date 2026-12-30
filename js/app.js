@@ -77,6 +77,12 @@
       stat(c.quizOk, QUIZ.length, '小测答对') +
       '</div>';
 
+    if (!isInstalled()) {
+      html += '<div class="install-strip" id="installStrip">' +
+        '<div class="is-t"><b>装到桌面，像 App 一样打开</b><span>独立窗口、可离线、进度不丢；点一下就能装</span></div>' +
+        '<button class="btn sm" type="button" data-install>安装到桌面</button></div>';
+    }
+
     if (next) {
       html += '<div class="nextbox">' +
         '<div class="k">接着练 · 第 ' + next.week + ' 周</div>' +
@@ -411,6 +417,73 @@
     };
   }
 
-  document.getElementById('ver').textContent = 'v2.0 · 内控风控版';
+  /* ============ PWA install ============ */
+  var deferredPrompt = null;
+  var wasInstalled = false;
+  function isInstalled() {
+    return wasInstalled ||
+      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+      (navigator.standalone === true);
+  }
+  function updateInstallUI() {
+    var done = isInstalled();
+    $$('[data-install]').forEach(function (b) {
+      if (done) {
+        b.classList.add('done');
+        b.classList.remove('ready');
+        b.disabled = true;
+        if (b.id === 'installTop') b.querySelector('span').textContent = '已安装';
+        else b.textContent = '已安装';
+      } else {
+        b.classList.toggle('ready', !!deferredPrompt);
+        if (b.id === 'installTop') b.querySelector('span').textContent = '安装';
+        else b.textContent = deferredPrompt ? '安装到桌面' : '怎么装到桌面';
+      }
+    });
+    var strip = document.getElementById('installStrip');
+    if (strip && done) strip.parentNode.removeChild(strip);
+  }
+  function openInstallModal() {
+    var m = document.getElementById('installModal');
+    if (!m) return;
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    var android = /android/i.test(navigator.userAgent);
+    document.getElementById('stepChrome').style.display = (ios || android) ? 'none' : '';
+    document.getElementById('stepIOS').style.display = ios ? '' : 'none';
+    document.getElementById('stepAndroid').style.display = android ? '' : 'none';
+    m.hidden = false;
+  }
+  function doInstall() {
+    if (isInstalled()) return;
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function (r) {
+        if (r.outcome === 'accepted') wasInstalled = true;
+        deferredPrompt = null;
+        updateInstallUI();
+      }).catch(function () {});
+    } else {
+      openInstallModal();
+    }
+  }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); deferredPrompt = e; updateInstallUI();
+  });
+  window.addEventListener('appinstalled', function () {
+    wasInstalled = true; deferredPrompt = null; updateInstallUI();
+  });
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.closest && t.closest('[data-install]')) { doInstall(); return; }
+    if (t.closest && t.closest('[data-close]')) {
+      var m = document.getElementById('installModal'); if (m) m.hidden = true;
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { var m = document.getElementById('installModal'); if (m) m.hidden = true; }
+  });
+
+  document.getElementById('ver').textContent = 'v2.1 · 可安装版';
   render();
+  updateInstallUI();
 })();
