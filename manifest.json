@@ -1,0 +1,16 @@
+{
+  "name": "审计实训台 · 企业审计 20 周",
+  "short_name": "审计实训",
+  "description": "企业审计 20 周实训：21 张知识卡 + 20 个案例 + 36 道小测，进度存本机。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F5EF",
+  "theme_color": "#F7F5EF",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
