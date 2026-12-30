@@ -1,4 +1,4 @@
-var CACHE = 'audit-trainer-v1';
+var CACHE = 'audit-trainer-v2';
 var ASSETS = [
   './',
   'index.html',

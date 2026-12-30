@@ -2,18 +2,18 @@
   var CARDS = window.CARDS || [];
   var CASES = window.CASES || [];
   var QUIZ = window.QUIZ || [];
-  var KEY = 'audit-trainer-v1';
+  var KEY = 'audit-trainer-v2';
   var MODULES = [
-    { id: 'M1', name: '审计基础与风险', desc: '认定 · 重要性 · 控制测试与抽样' },
-    { id: 'M2', name: '销售与收款', desc: '收入确认 · 函证 · 截止 · 总额净额' },
-    { id: 'M3', name: '采购与费用', desc: '五道闸 · 围标回扣 · 费用舞弊' },
-    { id: 'M4', name: '存货与资产', desc: '监盘 · 成本还原 · 在建工程' },
-    { id: 'M5', name: '资金·关联方·舞弊·内控', desc: '资金占用 · 并表 · 调查 · 缺陷认定' },
-    { id: 'M6', name: '底稿·发现·整改·沟通', desc: '底稿复核 · 五段式 · 整改 · 汇报' }
+    { id: 'M1', name: '内控与风控基础', desc: '五要素 · 关键控制 · 控制测试 · 年度计划' },
+    { id: 'M2', name: '采购与供应链', desc: '五道闸 · 围标回扣 · 委外料耗' },
+    { id: 'M3', name: '销售、信用与渠道', desc: '信用额度 · 返利特价 · 压货退货' },
+    { id: 'M4', name: '存货、生产与成本', desc: '仓储盘点 · 成本差异 · 废料 · 模具' },
+    { id: 'M5', name: '资金·关联方·安环·调查', desc: '印章票据 · 关联方 · 技改 · 危废 · 舞弊' },
+    { id: 'M6', name: '缺陷·整改·报告', desc: '缺陷定级 · 五段式发现 · 整改验收 · 汇报' }
   ];
-  var WKTHEME = ['认定 · 风险 · 程序', '重要性', '控制与抽样', '收入确认', '应收与坏账', '截止与总额净额',
-    '采购五道闸', '围标与回扣', '费用舞弊', '存货监盘', '成本还原', '工程与转固',
-    '资金占用', '关联方与并表', '舞弊调查', '内控缺陷', '底稿与数据', '审计发现', '整改闭环', '汇报与沟通'];
+  var WKTHEME = ['内控五要素与关键控制', '风险地图与年度计划', '控制测试', '采购五道闸', '围标与关联供应商', '委外加工料耗',
+    '客户信用', '返利与特价', '压货与退货', '仓储与盘点', '成本差异', '废料回收', '模具与备件',
+    '资金支付与印章', '关联方与举报调查', '技改与转固', '安环与危废', '缺陷定级与发现', '整改闭环', '汇报与冲突'];
   var TOTAL_W = 20;
 
   var S = load();
@@ -67,9 +67,9 @@
     var next = findNext();
     var html = '';
     html += '<div class="hero">' +
-      '<div class="eyebrow">企业审计 · 20 周实训</div>' +
-      '<h1>把审计这活，练到能上手</h1>' +
-      '<p>一块业务、一套账、一条时间线。每周 45 分钟：读 1 张知识卡、做 1 个案例、答 2 道小测。所有答案与进度只存在你这台设备上。</p>' +
+      '<div class="eyebrow">制造业内控 · 风控实训</div>' +
+      '<h1>把内控练成手上的活</h1>' +
+      '<p>一家营收 38 亿的压铸集团，20 周里你会碰到它所有的窟窿：采购围标、委外料耗、信用敞口、压货退货、成本超耗、废料私卖、资金电诈、关联方、危废与技改。每周 45 分钟：1 张知识卡 + 1 个案例 + 小测。</p>' +
       '</div>';
     html += '<div class="stats">' +
       stat(c.cases, CASES.length, '案例完成') +
@@ -90,7 +90,7 @@
         '<div class="nextrow"><a class="btn" href="#/review">去复盘</a></div></div>';
     }
 
-    html += '<div class="sec"><div class="sec-h"><span>01</span><h2>六个模块</h2><em>按企业审计的真实工作顺序排</em></div><div class="mods">';
+    html += '<div class="sec"><div class="sec-h"><span>01</span><h2>六个模块</h2><em>按制造业内控的真实工作顺序排</em></div><div class="mods">';
     MODULES.forEach(function (m) {
       var cs = CASES.filter(function (x) { return x.m === m.id; });
       var ks = CARDS.filter(function (x) { return x.m === m.id; });
@@ -108,7 +108,7 @@
       '<div class="mods">' +
       '<div class="mod"><h3>每周三件事</h3><div class="md">读一张卡（10 分钟）→ 做一个案例，先写答案再看参考答案（25 分钟）→ 答两题小测（5 分钟）。</div></div>' +
       '<div class="mod"><h3>案例怎么算完成</h3><div class="md">写完答案 → 对照参考要点逐条自评 → 勾上的条数换算成得分。案例的价值不在分数，在“我漏了哪条”。</div></div>' +
-      '<div class="mod"><h3>别跳着做</h3><div class="md">后面的案例默认你已经会前面的概念（比如没算过重要性，就看不懂错报评价）。</div></div>' +
+      '<div class="mod"><h3>别跳着做</h3><div class="md">后面的案例默认你已经会前面的概念（比如没做过控制测试，就看不懂缺陷定级）。</div></div>' +
       '<div class="mod"><h3>数据在自己手机里</h3><div class="md">进度存在浏览器本地。换设备在“复盘”页导出、再导入。</div></div>' +
       '</div></div>';
 
@@ -411,6 +411,6 @@
     };
   }
 
-  document.getElementById('ver').textContent = 'v1.0 · 2026-12';
+  document.getElementById('ver').textContent = 'v2.0 · 内控风控版';
   render();
 })();
